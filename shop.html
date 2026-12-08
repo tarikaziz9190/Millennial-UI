@@ -894,6 +894,20 @@ MC.get=function(n){return MC.PRODUCTS.filter(function(p){return p.name===n||MC.s
 MC.row=function(p){var f=function(n){return n?'\u09f3'+n.toLocaleString('en-US'):''};return [p.name,p.cat,f(p.price),f(p.old),MC.url(p),p.images[0]||'']};
 </script>
 <script src="products.js"></script>
+<style id="shop-banner-card">
+/* shop banner: logo card, same look as Contact / FAQ / Career */
+.sban{min-height:0!important;margin:18px 0 16px!important;padding:0!important;background:none!important;overflow:visible}
+.sban::before,.sban::after{display:none!important}
+.sban .sbc{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(200px,22vw,300px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(22px,4vw,48px);border:1px solid transparent;border-radius:28px;
+ background:radial-gradient(70% 110% at 92% 0,rgba(53,160,220,.5),transparent 62%) padding-box,radial-gradient(60% 90% at 0 100%,rgba(58,99,179,.38),transparent 70%) padding-box,linear-gradient(140deg,#102746,#08111f 70%) padding-box,linear-gradient(135deg,rgba(150,205,250,.6),rgba(150,195,240,.08) 45%,rgba(53,160,220,.45)) border-box;
+ box-shadow:0 30px 60px -34px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08)}
+.sban .sbc::after{content:"";position:absolute;z-index:-1;right:-2%;top:-8%;width:clamp(170px,30vw,380px);height:115%;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%2720 10 80 95%27 fill=%27%23fff%27%3E%3Cpath d=%27M28 15l9 6.5v66l-9-6.5zM42 25l9 6.5v68l-9 6.5zM55 37h9v50l-4.5 3.5L55 87zM68 32l9-6.5v68l-9 6.5zM82 21l9-6.5v66l-9 6.5z%27/%3E%3C/svg%3E") center/contain no-repeat;opacity:.08}
+.sban .sbc small{display:inline-flex;align-items:center;gap:12px;margin-bottom:12px;color:#bfe0f7}
+.sban .sbc small::before{content:"";width:34px;height:2px;background:#35a0dc;box-shadow:0 0 12px #35a0dc}
+.sban .sbc h1{font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.04;letter-spacing:-.025em}
+.sban .sbc p{display:block;margin-top:10px;max-width:46ch;color:var(--muted);line-height:1.6}
+@media (max-width:820px){.sban{margin:12px 0 12px!important}.sban .sbc{min-height:150px;border-radius:24px;padding:20px}.sban .sbc small{margin-bottom:8px}.sban .sbc h1{font-size:1.9rem}.sban .sbc p{font-size:13px;margin-top:6px}}
+</style>
 </head>
 <body>
 <header>
@@ -915,10 +929,9 @@ MC.row=function(p){var f=function(n){return n?'\u09f3'+n.toLocaleString('en-US')
 </header>
 <div class="drawer" id="dr"><a href="index.html">Home</a><details data-nav="collection"><summary>Collection</summary></details><details data-nav="shop"><summary>Shop</summary></details><details><summary>Company</summary><a href="our-story.html">Our Story</a><a href="wholesale.html">Wholesale</a><a href="manufacturing.html">Manufacturing</a><a href="supply-chain.html">Supply Chain</a><a href="career.html">Career</a><a href="contact.html">Contact Us</a></details></div>
 <main class="shop">
- <!-- BANNER: to use a photo, un-comment the img and set your file (wide landscape works best) -->
+ <!-- BANNER: same logo banner card as the other pages -->
  <section class="sban" aria-label="Shop banner">
-  <!-- <img src="shop-banner.jpg" alt=""> -->
-  <div class="wrap"><small>Millennial Corporate</small><h1>Shop</h1><p>Windbreakers, jackets, hoodies and caps for every season.</p></div>
+  <div class="wrap"><div class="sbc"><small>Millennial Corporate</small><h1>Shop</h1><p>Windbreakers, jackets, hoodies and caps for every season.</p></div></div>
  </section>
  <div class="wrap">
   <div class="sbar"><div class="dtabs" role="tablist" aria-label="Department" id="dep"></div></div>
@@ -1093,5 +1106,6 @@ filters();render();lab();
 <script src="collections.js"></script>
 <script src="cart.js"></script>
 <script src="account.js"></script>
+<script src="chat-widget.js" defer></script>
 </body>
 </html>

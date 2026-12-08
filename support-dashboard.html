@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Support Dashboard - Millennial</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;background:#0b1626;color:#e8edf5;height:100vh}
+button{font:inherit;cursor:pointer}input{font:inherit}
+#login{max-width:340px;margin:12vh auto;background:#111f35;padding:28px;border-radius:14px;display:flex;flex-direction:column;gap:12px}
+#login h2{margin:0 0 4px}#login input{padding:11px 14px;border-radius:8px;border:1px solid #2a3b57;background:#0b1626;color:#fff}
+.btn{background:#0a4fd6;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-weight:600}.err{color:#ff7b7b;min-height:18px;font-size:13px}.mode{font-size:12px;opacity:.7}
+#app{display:none;height:100vh;grid-template-columns:320px 1fr;grid-template-rows:56px 1fr}
+#top{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;padding:0 18px;background:#071120;border-bottom:1px solid #1d2d48}
+#top b{font-size:16px}#top span{opacity:.7;margin-right:12px;font-size:13px}#top button{background:#1d2d48;color:#fff;border:0;border-radius:6px;padding:7px 12px}
+#list{overflow:auto;border-right:1px solid #1d2d48;background:#0e1b2f}
+.chat{padding:12px 16px;border-bottom:1px solid #1a2a44;cursor:pointer}.chat:hover,.chat.sel{background:#162844}
+.chat .r{display:flex;justify-content:space-between;gap:8px}.chat b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat small{opacity:.6;white-space:nowrap}
+.chat p{margin:2px 0 0;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.badge{background:#e5232d;color:#fff;border-radius:10px;padding:0 7px;font-size:12px;font-weight:700}.closed{opacity:.45}
+#conv{display:flex;flex-direction:column;min-width:0;min-height:0}
+#chead{padding:12px 18px;border-bottom:1px solid #1d2d48;display:flex;justify-content:space-between;align-items:center;gap:10px}#chead small{display:block;opacity:.65}
+#chead button{background:#1d2d48;color:#fff;border:0;border-radius:6px;padding:7px 12px}
+#msgs{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:8px}
+#msgs div{max-width:70%;padding:9px 13px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.c{align-self:flex-start;background:#1b2d4a}.a{align-self:flex-end;background:#0a4fd6}#msgs small{display:block;opacity:.55;font-size:11px;margin-top:2px}
+#form{display:flex;gap:10px;padding:12px;border-top:1px solid #1d2d48}#form input{flex:1;padding:11px 14px;border-radius:20px;border:1px solid #2a3b57;background:#0b1626;color:#fff}
+.empty{margin:auto;opacity:.5}
+@media(max-width:700px){#app{grid-template-columns:1fr}#conv{display:none}#app.open #list{display:none}#app.open #conv{display:flex}#top{grid-column:1}#back{display:inline-block!important}}
+#back{display:none;margin-right:10px}
+</style></head><body>
+<form id="login"><h2>Support Dashboard</h2><input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><div class="err" id="err"></div><button class="btn">Sign in</button><div class="mode" id="mode"></div></form>
+<div id="app"><div id="top"><b>Millennial Support</b><div><span id="who"></span><button id="out">Sign out</button></div></div>
+<div id="list"></div>
+<div id="conv"><div id="chead"><div><button id="back">&larr;</button></div></div><div id="msgs"><div class="empty">Select a conversation</div></div>
+<form id="form" style="display:none"><input id="txt" placeholder="Reply..." autocomplete="off"><button class="btn">Send</button></form></div></div>
+<script src="chat-config.js"></script><script src="chat-backend.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)},cur=null,offChats=null,offMsgs=null,chats=[];
+function fmt(t){var d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString([],{day:'numeric',month:'short'})}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+$('mode').textContent=MC.mode==='demo'?'DEMO mode - password: '+MC_CONFIG.demoPassword+' (chats stay in this browser only)':'';
+if(MC.mode==='demo')$('em').value=MC_CONFIG.adminEmail;
+MC.ready().then(function(){
+  MC.admin.onAuth(function(u){
+    $('login').style.display=u?'none':'flex';$('app').style.display=u?'grid':'none';
+    if(u){$('who').textContent=u;if(!offChats)offChats=MC.admin.listChats(function(a){chats=a;drawList()})}
+    else{if(offChats)offChats();offChats=null;if(offMsgs)offMsgs();offMsgs=null;cur=null}
+  });
+}).catch(function(){$('err').textContent='Could not load backend'});
+$('login').onsubmit=function(e){e.preventDefault();$('err').textContent='';MC.admin.login($('em').value.trim(),$('pw').value).catch(function(x){$('err').textContent=x.message||'Login failed'})};
+$('out').onclick=function(){MC.admin.logout()};
+$('back').onclick=function(){$('app').classList.remove('open')};
+function drawList(){var l=$('list');l.innerHTML='';
+  if(!chats.length){l.appendChild(el('div','empty','No conversations yet'));l.lastChild.style.padding='24px';return}
+  chats.forEach(function(c){var d=el('div','chat'+(c.id===cur?' sel':'')+(c.status==='closed'?' closed':''));
+    var r=el('div','r');r.appendChild(el('b','',c.name||'Guest'));r.appendChild(el('small','',fmt(c.lastTs)));d.appendChild(r);
+    var r2=el('div','r');r2.appendChild(el('p','',c.lastMsg||''));if(c.unread>0&&c.id!==cur)r2.appendChild(el('span','badge',c.unread));d.appendChild(r2);
+    d.onclick=function(){openChat(c.id)};l.appendChild(d)})}
+function openChat(id){cur=id;$('app').classList.add('open');drawList();var c=chats.filter(function(x){return x.id===id})[0]||{};
+  var h=$('chead');h.innerHTML='';var b=el('button','','←');b.id='back';b.onclick=function(){$('app').classList.remove('open')};
+  var w=el('div');w.appendChild(el('b','',c.name||'Guest'));w.appendChild(el('small','',[c.phone,c.page&&('page: '+c.page)].filter(Boolean).join(' · ')));
+  var x=el('button','',c.status==='closed'?'Reopen':'Close chat');x.onclick=function(){MC.admin.setStatus(id,c.status==='closed'?'open':'closed')};
+  var left=el('div');left.style.display='flex';left.style.alignItems='center';left.appendChild(b);left.appendChild(w);h.appendChild(left);h.appendChild(x);
+  $('form').style.display='flex';if(offMsgs)offMsgs();MC.admin.markRead(id);
+  offMsgs=MC.admin.listen(id,function(list){if(cur!==id)return;var m=$('msgs');m.innerHTML='';
+    list.forEach(function(g){var d=el('div',g.from==='admin'?'a':'c',g.text);d.appendChild(el('small','',fmt(g.ts)));m.appendChild(d)});
+    m.scrollTop=m.scrollHeight;MC.admin.markRead(id)});$('txt').focus()}
+$('form').onsubmit=function(e){e.preventDefault();var t=$('txt').value.trim();if(!t||!cur)return;$('txt').value='';MC.admin.send(cur,t)};
+</script></body></html>

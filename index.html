@@ -798,6 +798,20 @@ MC.get=function(n){return MC.PRODUCTS.filter(function(p){return p.name===n||MC.s
 MC.row=function(p){var f=function(n){return n?'\u09f3'+n.toLocaleString('en-US'):''};return [p.name,p.cat,f(p.price),f(p.old),MC.url(p),p.images[0]||'']};
 </script>
 <script src="products.js"></script>
+<style>
+/* Top Picks: small cards on mobile (title + arrow must fit inside the card) */
+@media (max-width:820px),(max-width:1024px) and (orientation:portrait){
+ .b2 .t,.b3 .t{left:10px;right:8px;bottom:10px;gap:4px;align-items:flex-end}
+ .b2 .t>div,.b3 .t>div{min-width:0;flex:1}
+ .b2 b,.b3 b{font-size:min(3.5vw,1rem);line-height:1.1;letter-spacing:0;white-space:nowrap}
+ .b2 small,.b3 small{font-size:8px;letter-spacing:.14em;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .b2 .ar,.b3 .ar{width:22px;height:22px;box-shadow:0 5px 12px -5px var(--acc)}
+ .b2 .ar svg,.b3 .ar svg{width:11px;height:11px}
+ .b1 .t{left:12px;right:12px;bottom:12px}
+ .b1 b{font-size:clamp(1.15rem,5.6vw,1.6rem)}
+ .b1 .ar{width:34px;height:34px}
+}
+</style>
 </head>
 <body>
 <header>
@@ -1034,8 +1048,8 @@ build('bestp','Customer favourites','Best Sellers',BEST,function(i){return i<3?'
 (function(){
 /* [company name, logo image URL, link (optional)]. Logos should be transparent PNG/SVG, roughly 3:1. Leave the URL empty to show the name as text. */
 var CLIENTS=[
-['Client name 1','',''],['Client name 2','',''],['Client name 3','',''],['Client name 4','',''],
-['Client name 5','',''],['Client name 6','',''],['Client name 7','',''],['Client name 8','','']];
+['Falcon Solution','',''],['Doorba','',''],['Anyway','',''],['Gallerie Vespa','',''],
+['HSBC','',''],['Aquafriends','',''],['CRP','','']];
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function item(c,hide){
  var inner=c[1]?'<img src="'+esc(c[1])+'" alt="'+(hide?'':esc(c[0]))+'" loading="lazy">':'<b>'+esc(c[0])+'</b>';
@@ -1043,8 +1057,8 @@ function item(c,hide){
 function fill(id,L){document.getElementById(id).innerHTML=L.map(function(c){return item(c,false)}).join('')+L.map(function(c){return item(c,true)}).join('')}
 /* [reseller name, logo image URL, link (optional)] */
 var RESELLERS=[
-['Reseller name 1','',''],['Reseller name 2','',''],['Reseller name 3','',''],['Reseller name 4','',''],
-['Reseller name 5','',''],['Reseller name 6','',''],['Reseller name 7','',''],['Reseller name 8','','']];
+['Rubel Auto','',''],['Icon Auto','',''],['Khan Motors','',''],['Ignite BD','',''],
+['Bike Fair','',''],['Moto Valley','',''],['3S MS Tyre House','','']];
 fill('clgrid',CLIENTS);fill('rgrid',RESELLERS);
 })();
 </script>
@@ -1132,5 +1146,6 @@ if(document.readyState==='complete')go();else addEventListener('load',go);
 <script src="collections.js"></script>
 <script src="cart.js"></script>
 <script src="account.js"></script>
+<script src="chat-widget.js" defer></script>
 </body>
 </html>

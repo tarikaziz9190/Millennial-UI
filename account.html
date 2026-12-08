@@ -124,6 +124,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .fbar .dev::before{content:"| ";color:var(--muted)}
 </style>
 <link rel="stylesheet" href="minimal.css">
+<link rel="stylesheet" href="account-premium.css">
 </head>
 <body>
 <header>
@@ -165,7 +166,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
   <div class="pa" id="pact" hidden><button class="place" type="submit">Save changes</button><button class="cn" id="pcan" type="button">Cancel</button></div>
   </form></section>
   <section id="t-fav" hidden><div class="fg" id="favs"></div></section>
-  <section id="t-orders" hidden><div id="ords"></div></section>
+  <section id="t-orders" hidden><div class="msg" id="om" role="status"></div><div id="ords"></div></section>
  </div>
 </div></main>
 <footer class="ft">
@@ -199,7 +200,7 @@ function pair(c,t){fill($(c),MCA.DIST,'Select district');fill($(t),[],'District 
 function setArea(c,t,cv,tv){if(!cv)return;$(c).value=cv;$(c).onchange();$(t).value=tv||''}
 pair('p-ct','p-th');pair('p-sct','p-sth');
 $('p-sh').onchange=function(){$('p-shb').hidden=!this.checked};
-function tab(t){[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.classList.toggle('on',b.dataset.t===t)});['profile','fav','orders'].forEach(function(n){$('t-'+n).hidden=n!==t});if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}
+function tab(t){if($('om'))$('om').textContent='';[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.classList.toggle('on',b.dataset.t===t)});['profile','fav','orders'].forEach(function(n){$('t-'+n).hidden=n!==t});if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}
 document.querySelector('.tabs').onclick=function(e){var b=e.target.closest('button');if(b)tab(b.dataset.t)};
 function initial(u){return A.letter(u)}
 function split(u){var P=u.profile||{},nm=String(P.name||u.name||'').trim().split(/\s+/);return [P.first!=null&&P.first!==''?P.first:nm[0]||'',P.last!=null?P.last:nm.slice(1).join(' ')]}
@@ -262,8 +263,7 @@ $('ords').onsubmit=function(e){e.preventDefault();var f=e.target,od=f.closest('.
   if(['Placed','Confirmed','Packed'].indexOf(o.status||'Placed')<0)return;
   var why=f.querySelector('select').value;
   saveOrder(no,function(x){x.status='Cancelled';x.cancelReason=why;x.cancelledAt=Date.now()});
-  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Cancel order '+o.no+'\nReason: '+why+'\nName: '+(o.name||u.name)+'\nPhone: '+o.phone),'_blank','noopener');
-  orders(u);return}
+  orders(u);var om=$('om');om.className='msg';om.textContent='Order '+no+' has been cancelled.';return}
  /* return (only after shipped) */
  if(['Shipped','Delivered'].indexOf(o.status||'Placed')<0)return;
  var ix=[].filter.call(f.querySelectorAll('input[type=checkbox]'),function(c){return c.checked}).map(function(c){return +c.value});
@@ -289,5 +289,6 @@ dr.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
 function u(){h.classList.toggle('stuck',scrollY>20||dr.classList.contains('open'))}addEventListener('scroll',u,{passive:true});u();
 sp.querySelector('form').onsubmit=function(e){e.preventDefault();var v=this.querySelector('input').value.trim();location.href='shop.html'+(v?'?q='+encodeURIComponent(v):'')}})();
 </script>
+<script src="chat-widget.js" defer></script>
 </body>
 </html>
