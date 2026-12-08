@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#071120">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Checkout — Millennial Corporate</title>
+<link rel="stylesheet" href="site-header.css">
+<style>
+:root{--bg:#071120;--line:rgba(150,195,240,.14);--text:#e6edf7;--muted:#9db0c7;--acc:#2d95d6;--f-head:"Outfit","Inter",system-ui,sans-serif;--f-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--f-body);-webkit-text-size-adjust:100%;min-height:100vh}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(100% - 32px,1060px);margin-inline:auto}
+
+
+main{padding:22px 0 56px}
+h1{font-family:var(--f-head);font-weight:400;font-size:clamp(1.4rem,3vw,1.8rem);letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:16px}
+.f{display:grid;gap:10px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:10px 0 -4px}.sec:first-child{margin-top:0}
+label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}label i{color:#ff9a9a;font-style:normal}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;height:38px;border-radius:8px;border:1px solid var(--line);background:transparent;padding:0 12px;font-size:14px;outline:0;transition:border-color .2s}
+select{-webkit-appearance:none;appearance:none;padding-right:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239db0c7' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center}
+select option{background:#0a1626;color:var(--text)}select:disabled{opacity:.5}
+select{height:32px;font-size:13px;padding:0 24px 0 10px;border-radius:7px;background-position:right 8px center}
+textarea{height:56px;padding:9px 12px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--acc)}
+.bad{border-color:#ff7a7a!important}.err{color:#ff9a9a;font-size:12px;margin-top:5px}.err:empty{display:none}
+.ck{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text);margin:0;cursor:pointer}.ck a{text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
+.ck input{-webkit-appearance:none;appearance:none;flex:none;width:18px;height:18px;margin:0;border:1.5px solid rgba(150,195,240,.4);border-radius:5px;display:grid;place-items:center;cursor:pointer}
+.ck input:checked{background:#fff;border-color:#fff}.ck input:checked::after{content:"";width:8px;height:4px;border:solid #071120;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.pm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.po{display:flex;align-items:center;gap:10px;margin:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;line-height:1.2;color:var(--text);cursor:pointer}
+.po input{accent-color:var(--acc);margin:0}.po em{margin-left:auto;font-style:normal;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.po:has(input:checked){border-color:var(--acc);background:rgba(45,149,214,.07)}.po.off{opacity:.4;cursor:not-allowed}
+.place{margin-top:6px;width:100%;height:46px;border:0;border-radius:999px;background:#fff;color:#071120;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.2s}.place:hover{background:var(--acc);color:#fff}
+.sum{position:sticky;top:20px;border-left:1px solid var(--line);padding-left:clamp(20px,4vw,48px)}
+.sum h2{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+#lines{list-style:none;padding:0}#lines select{width:auto;height:26px;border:0;padding:0 18px 0 0;font-size:12px;color:var(--muted);background-position:right 2px center}
+.cp{display:flex;gap:8px;margin-top:16px}.cp input{height:38px;text-transform:uppercase;font-size:14px}.cp button{flex:none;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px}.cp button:hover{border-color:var(--acc)}
+.ok{color:#7be0a4;font-size:12px;margin-top:5px}
+.tot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:14px}.tot div{display:flex;justify-content:space-between;gap:12px}.tot .g{font-size:17px;font-weight:600;padding-top:10px;border-top:1px solid var(--line)}.tot .m{color:var(--muted)}
+.empty,.done{text-align:center;padding:60px 20px}.empty h2,.done h2{font-family:var(--f-head);font-weight:500;font-size:22px}.empty p,.done p{color:var(--muted);margin:10px auto 22px;font-size:15px;line-height:1.6;max-width:44ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 26px;border-radius:999px;background:#fff;color:#071120;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:0;cursor:pointer}.btn:hover{background:var(--acc);color:#fff}
+.btn.wa{background:#25d366;color:#06240f}.btn.gh{background:transparent;color:var(--text);border:1px solid var(--line)}
+.ono{display:inline-block;margin:10px 0 4px;padding:8px 18px;border-radius:999px;border:1px dashed var(--acc);font-family:var(--f-head);font-size:20px;letter-spacing:.06em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.ft{margin-top:0}
+/* compact dropdowns */
+select{height:28px;font-size:12px;padding:0 20px 0 8px;border-radius:6px;background-position:right 6px center;background-size:10px 6px}
+#ct,#th,#sct,#sth{height:30px}
+#lines .mct{width:48px;height:48px;border-radius:8px}#lines .mcl{padding:10px 0;align-items:center}
+#lines .mcs{gap:4px;margin-top:4px}#lines .mcs select{height:22px;font-size:11px;padding:0 14px 0 0}
+.rn .ph{display:grid;place-items:center;color:#3d5a80}.rn .ph svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.sum{position:static;order:-1;border:0;padding:0 0 20px;border-bottom:1px solid var(--line)}}
+@media (max-width:520px){.pm{grid-template-columns:1fr 1fr}input[type=text],input[type=email],input[type=tel],textarea{font-size:16px}select{font-size:14px}}
+/* order placed + receipt */
+.rc{max-width:460px;margin:18px auto 22px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13px}
+.rh,.rl,.rt div{display:flex;justify-content:space-between;gap:12px}.rh{margin-bottom:6px}
+.rl{padding:8px 0;border-bottom:1px solid var(--line)}.rl small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.rt{margin-top:10px;display:grid;gap:6px}.rt .g{font-weight:600;border-top:1px solid var(--line);padding-top:8px}
+.ri{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);line-height:1.5}.ri small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+@media print{header,footer,.acts{display:none!important}body,.rc{background:#fff!important}.done,.done *{color:#000!important;border-color:#ccc!important}.ono{border-color:#999!important}}
+.rn{display:flex;gap:10px;align-items:center;min-width:0}.rn img,.rn .ph{display:block;width:40px;height:40px;border-radius:6px;object-fit:cover;flex:none;background:#0f2038}
+/* footer (same as home page) */
+.ft{border-top:1px solid var(--line);background:#050c18;padding:56px 0 calc(28px + env(safe-area-inset-bottom,0px))}
+.ftg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.1fr;gap:clamp(24px,4vw,56px)}
+.flogo{display:inline-flex;align-items:center;gap:12px;margin-bottom:22px}
+.flogo svg{width:44px;height:44px;display:block;flex:none}
+.flogo .brand b{font-size:26px}
+.ft .fd{max-width:42ch;color:var(--muted);font-size:15px;line-height:1.7}
+.ft h5{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text);margin-bottom:14px}
+.ft ul{list-style:none;padding:0;display:grid;gap:4px}
+.ft li a{display:inline-block;padding:6px 0;color:var(--muted);font-size:15px;transition:color .2s}
+.ft li a:hover{color:var(--text)}
+.ft a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.fbar{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.fbar nav{display:flex;gap:20px}.fbar a:hover{color:var(--text)}
+@media (max-width:900px){.ftg{grid-template-columns:.9fr 1fr 1.2fr;gap:28px 14px;align-items:start}.ftg>.fbrand{grid-column:1/-1}.ft h5{font-size:11px;letter-spacing:.1em;line-height:1.4}.ftg>.fbrand h5{font-size:13px;letter-spacing:.16em}.ft li a{font-size:clamp(12px,3.3vw,15px);line-height:1.35;overflow-wrap:break-word}.ft ul{gap:2px}}
+@media (max-width:480px){.flogo .brand b{font-size:22px}.flogo svg{width:40px;height:40px}.ft{padding-top:40px}.ftg>div:not(.fbrand) h5{min-height:2.8em}}
+.fs{margin-top:26px}
+.soc{display:flex;flex-wrap:wrap;gap:8px}
+.soc .ib:hover{background:#fff;color:#071120}
+.fbar b,.fbar .dev b{color:var(--text);font-weight:600}
+.flogo .brand b{font-size:20px}
+.ft h5{font-weight:500;letter-spacing:.14em}
+.ft{padding:40px 0 calc(24px + env(safe-area-inset-bottom,0px))}
+.ft h5{font-size:12px;margin-bottom:10px}
+.ft li a{font-size:13.5px;padding:4px 0}
+.ft .fd{font-size:14px}
+.fbar{margin-top:32px;padding-top:18px;font-size:13px}
+.fbar .dev::before{content:"| ";color:var(--muted)}
+</style>
+<link rel="stylesheet" href="minimal.css">
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="bar">
+   <a href="index.html" class="logo" aria-label="Millennial Corporate — Trend Meets Timeless">
+    <svg viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#35a0dc"/><stop offset=".5" stop-color="#2a6fb7"/><stop offset="1" stop-color="#3159a6"/></linearGradient></defs><rect width="120" height="120" rx="30" fill="url(#g)"/><g fill="#fff"><path d="M28 15l9 6.5v66l-9-6.5z"/><path d="M42 25l9 6.5v68l-9-6.5z"/><path d="M55 37h9v50l-4.5 3.5L55 87z"/><path d="M68 32l9-6.5v68l-9 6.5z"/><path d="M82 21l9-6.5v66l-9 6.5z"/></g></svg><span class="brand"><b>Millennial Corporate</b><small>Trend Meets Timeless</small></span>
+   </a>
+   <nav class="links" aria-label="Main"><a href="index.html" >Home</a><div class="dd"><a href="index.html#collections">Collection</a><div class="menu mega" data-nav="collection"></div></div><div class="dd"><a href="shop.html">Shop</a><div class="menu mega" data-nav="shop"></div></div><div class="dd"><a href="our-story.html">Company</a><div class="menu"><a href="our-story.html">Our Story</a><a href="wholesale.html">Wholesale</a><a href="manufacturing.html">Manufacturing</a><a href="supply-chain.html">Supply Chain</a><a href="career.html">Career</a><a href="contact.html">Contact Us</a></div></div></nav>
+   <div class="tools">
+    <button class="ib" id="sb" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    <a class="ib" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="badge" style="display:none">0</span></a>
+    <a class="ib" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg></a>
+    <button class="ib burger" id="bg" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path id="bi" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   </div>
+  </div>
+  <div class="search" id="sp"><form onsubmit="return false"><input type="search" placeholder="Search caps, jackets, windbreakers…" aria-label="Search"></form></div>
+ </div>
+</header>
+<div class="drawer" id="dr"></div>
+
+<main><div class="wrap">
+ <h1>Checkout</h1>
+ <div id="empty" class="empty" hidden><h2>Your cart is empty</h2><p>Add something to your cart first, then come back here to check out.</p><a class="btn" href="shop.html">Go to Shop</a></div>
+ <div id="done" class="done" hidden><h2>Thank you, <span id="thn"></span>!</h2><div class="ono" id="ono"></div><p>Your order has been placed. Our team will call you shortly to confirm it. You can also send the order on WhatsApp if you like.</p><div class="rc" id="rc"></div><div class="acts"><a class="btn wa" id="wa" target="_blank" rel="noopener">Send order on WhatsApp (optional)</a><button type="button" class="btn gh" id="pdf">Download PDF</button><a class="btn gh" href="shop.html">Continue shopping</a></div></div>
+
+ <div class="grid" id="main">
+  <form id="form" novalidate><div class="f">
+   <div class="sec">Contact</div>
+   <div class="row2">
+    <div><label for="fn">First name <i>*</i></label><input type="text" id="fn" autocomplete="given-name"><div class="err" id="e-fn"></div></div>
+    <div><label for="ln">Last name</label><input type="text" id="ln" autocomplete="family-name"></div>
+   </div>
+   <div class="row2"><div><label for="em">Email <span>(optional)</span></label><input type="email" id="em" autocomplete="email"><div class="err" id="e-em"></div></div>
+   <div><label for="ph">Contact number <i>*</i></label><input type="tel" id="ph" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"><div class="err" id="e-ph"></div></div></div>
+
+   <div class="sec">Delivery address</div>
+   <div class="row2">
+    <div><label for="ct">City / District <i>*</i></label><select id="ct"></select><div class="err" id="e-ct"></div></div>
+    <div><label for="th">Thana / Area <i>*</i></label><select id="th" disabled></select><div class="err" id="e-th"></div></div>
+   </div>
+   <div><label for="ad">Home address <i>*</i></label><textarea id="ad" autocomplete="street-address" placeholder="House, road, block"></textarea><div class="err" id="e-ad"></div></div>
+   <label class="ck"><input type="checkbox" id="sh">Ship to a different address</label>
+   <div class="f" id="shb" hidden>
+    <div class="row2">
+     <div><label for="sct">Shipping city / district <i>*</i></label><select id="sct"></select><div class="err" id="e-sct"></div></div>
+     <div><label for="sth">Shipping thana / area <i>*</i></label><select id="sth" disabled></select><div class="err" id="e-sth"></div></div>
+    </div>
+    <div><label for="sad">Shipping address <i>*</i></label><textarea id="sad" placeholder="House, road, block"></textarea><div class="err" id="e-sad"></div></div>
+   </div>
+
+   <input type="text" id="nt" placeholder="Order note (optional)" aria-label="Order note">
+
+   <div class="sec">Payment</div>
+   <div class="pm">
+    <label class="po"><input type="radio" name="pay" value="Cash on Delivery" checked>Cash on Delivery</label>
+    <label class="po off"><input type="radio" name="pay" disabled>bKash<em>Soon</em></label>
+    <label class="po off"><input type="radio" name="pay" disabled>Rocket<em>Soon</em></label>
+    <label class="po off"><input type="radio" name="pay" disabled>Nagad<em>Soon</em></label>
+   </div>
+
+   <label class="ck" style="margin-top:8px"><input type="checkbox" id="tc" checked><span>I agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> &amp; <a href="terms.html" target="_blank" rel="noopener">Terms</a></span></label>
+   <div class="err" id="e-tc"></div><div class="err" id="e-all"></div>
+   <button class="place" type="submit">Place Order</button>
+  </div></form>
+
+  <aside class="sum">
+   <h2>Order summary</h2>
+   <ul id="lines"></ul>
+   <div class="cp"><input type="text" id="cp" placeholder="Coupon code" autocomplete="off" aria-label="Coupon code"><button type="button" id="cpb">Apply</button></div>
+   <div class="err" id="e-cp"></div><div class="ok" id="ok-cp" hidden></div>
+   <div class="tot"><div><span class="m">Subtotal</span><b id="t-sub"></b></div><div id="r-d" hidden><span class="m">Discount</span><span id="t-d"></span></div><div><span class="m">Delivery</span><span class="m" id="t-dl"></span></div><div class="g"><span>Total</span><b id="t-all"></b></div></div>
+  </aside>
+ </div>
+</div></main>
+<footer class="ft">
+ <div class="wrap">
+  <div class="ftg">
+   <div class="fbrand">
+    <a href="index.html" class="flogo" aria-label="Millennial Corporate — Trend Meets Timeless"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gf2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#35a0dc"/><stop offset=".5" stop-color="#2a6fb7"/><stop offset="1" stop-color="#3159a6"/></linearGradient></defs><rect width="120" height="120" rx="30" fill="url(#gf2)"/><g fill="#fff"><path d="M28 15l9 6.5v66l-9-6.5z"/><path d="M42 25l9 6.5v68l-9-6.5z"/><path d="M55 37h9v50l-4.5 3.5L55 87z"/><path d="M68 32l9-6.5v68l-9 6.5z"/><path d="M82 21l9-6.5v66l-9 6.5z"/></g></svg><span class="brand"><b>Millennial Corporate</b><small>Trend Meets Timeless</small></span></a>
+    <h5>About Millennial</h5>
+    <p class="fd">Apparel and wholesale from Dhaka, Bangladesh. Millennial brings modern trends and timeless quality together in every piece we make.</p><div class="fs"><h5>Follow Us</h5><div class="soc"><a class="ib" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h2.6l.5-3H14V8.3c0-.9.3-1.5 1.6-1.5h1.6V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10H8.5v3H11v8z"/></svg></a><a class="ib" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></svg></a><a class="ib" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></a><a class="ib" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.2a3.6 3.6 0 1 1-3.6-3.6"/><path d="M14 4c.3 2.3 1.9 3.8 4.2 4"/></svg></a><a class="ib" href="https://wa.me/8801317201109" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-4A8 8 0 1 1 9 18.6z"/><path d="M9.5 9.5c0 2.8 2.2 5 5 5l1-1.2-1.8-1-.8.7a3.6 3.6 0 0 1-1.8-1.8l.7-.8-1-1.8z"/></svg></a></div></div>
+   </div>
+   <div><h5>Shop</h5><ul><li><a href="shop.html?dept=Men">Men</a></li><li><a href="shop.html?dept=Women">Women</a></li><li><a href="shop.html?dept=Unisex">Unisex</a></li><li><a href="shop.html?tag=new">New Arrival</a></li><li><a href="shop.html?tag=best">Best Sellers</a></li><li><a href="stores.html">Explore Our Store</a></li></ul></div>
+   <div><h5>Company</h5><ul><li><a href="our-story.html">Our Story</a></li><li><a href="wholesale.html">Wholesale</a></li><li><a href="manufacturing.html">Manufacturing</a></li><li><a href="supply-chain.html">Supply Chain</a></li><li><a href="career.html">Career</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+   <div><h5>Customers Services</h5><ul><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="returns.html">Returns &amp; Cancellation</a></li><li><a href="size-guide.html">Size &amp; Care Guide</a></li><li><a href="faq.html">FAQ</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
+  </div>
+  <div class="fbar"><span>All Rights Reserved &copy; <b>Millennial Corporate</b> | 2024</span><span class="dev">Developed by <b>@Tarik Aziz</b></span></div>
+ </div>
+</footer>
+<script src="areas.js"></script>
+<script src="collections.js"></script>
+<script src="cart.js"></script>
+<script src="account.js"></script>
+<script>
+(function(){
+var WA='8801317201109';   /* WhatsApp number that receives orders: country code first, no + */
+var COUPONS={MILLENNIAL10:{pct:10},WELCOME100:{flat:100}};   /* edit / add coupons here */
+var DIST=MCA.DIST,TH=MCA.TH;
+var $=function(i){return document.getElementById(i)},C=MCCart,money=C.money;
+var mode=new URLSearchParams(location.search).get('buy')?'buy':'cart';
+if(mode==='buy'&&!C.store('buy').get().length)mode='cart';
+var store=C.store(mode),needSize=false,coupon=null,src=null;
+try{src=JSON.parse(sessionStorage.getItem('mc_buynow_src')||'null')}catch(x){}
+
+/* dropdowns */
+function fill(s,a,ph){s.innerHTML='<option value="">'+ph+'</option>'+a.map(function(x){return '<option>'+x+'</option>'}).join('');s.disabled=!a.length}
+function pair(d,t){fill($(d),DIST,'Select district');fill($(t),[],'Select district first');
+ $(d).onchange=function(){fill($(t),this.value?(TH[this.value]||['Sadar','Other area']):[],this.value?'Select thana / area':'Select district first');setErr(d,'')};
+ $(t).onchange=function(){setErr(t,'')}}
+function setErr(id,msg){var e=$('e-'+id),f=$(id);if(e)e.textContent=msg||'';if(f)f.classList.toggle('bad',!!msg);return !msg}
+pair('ct','th');pair('sct','sth');
+$('sh').onchange=function(){$('shb').hidden=!this.checked};
+
+/* totals + coupon */
+function disc(sub){if(!coupon)return 0;return coupon.pct?Math.round(sub*coupon.pct/100):Math.min(coupon.flat||0,sub)}
+var SUB="Savar,Keraniganj,Dohar,Nawabganj,Dhamrai".split(',');   /* Dhaka district areas outside DNCC & DSCC */
+/* delivery: DNCC & DSCC 80, rest of Dhaka district 110, outside Dhaka 130 (uses the shipping address when a different one is chosen) */
+function fee(){var sh=$('sh').checked,d=$(sh?'sct':'ct').value,t=$(sh?'sth':'th').value;if(!d)return null;if(d!=='Dhaka')return 130;if(!t)return null;return SUB.indexOf(t)>-1?110:80}
+function totals(){
+ var l=store.get(),t=C.total(l),d=disc(t),f=fee();
+ $('t-sub').textContent=money(t);$('r-d').hidden=!d;$('t-d').textContent='\u2212'+money(d);
+ $('t-dl').textContent=f==null?'Select area':money(f);$('t-all').textContent=money(t-d+(f||0));
+ var has=l.length;$('empty').hidden=!!has;$('main').hidden=!has;
+}
+['ct','th','sct','sth','sh'].forEach(function(i){$(i).addEventListener('change',totals)});
+$('cpb').onclick=function(){
+ var c=$('cp').value.trim().toUpperCase();coupon=null;$('ok-cp').hidden=true;$('e-cp').textContent='';
+ if(!c){totals();return}
+ if(COUPONS[c]){coupon=COUPONS[c];coupon.code=c;$('ok-cp').hidden=false;$('ok-cp').textContent='Coupon '+c+' applied'}else $('e-cp').textContent='This coupon code is not valid';
+ totals();
+};
+function paint(){C.mount($('lines'),store,totals,{needSize:needSize})}
+paint();totals();
+
+['fn','ph','em','ad'].forEach(function(i){$(i).addEventListener('input',function(){setErr(i,'')})});
+$('form').addEventListener('submit',function(e){
+ e.preventDefault();
+ var l=store.get();if(!l.length){totals();return}
+ var v=function(i){return $(i).value.trim()},ok=true,sh=$('sh').checked;
+ ok=setErr('fn',v('fn').length<2?'Please enter your first name':'')&&ok;
+ ok=setErr('ph',/^(?:\+?88)?01[3-9]\d{8}$/.test(v('ph').replace(/[\s-]/g,''))?'':'Enter a valid mobile number, e.g. 01XXXXXXXXX')&&ok;
+ ok=setErr('em',v('em')&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('em'))?'Enter a valid email address':'')&&ok;
+ ok=setErr('ct',v('ct')?'':'Select your district')&&ok;
+ ok=setErr('th',v('th')?'':'Select your thana / area')&&ok;
+ ok=setErr('ad',v('ad')?'':'Please enter your home address')&&ok;
+ if(sh){ok=setErr('sct',v('sct')?'':'Select a district')&&ok;ok=setErr('sth',v('sth')?'':'Select a thana / area')&&ok;ok=setErr('sad',v('sad')?'':'Please enter the shipping address')&&ok}
+ ok=setErr('tc',$('tc').checked?'':'Please accept the Privacy Policy & Terms')&&ok;
+ var miss=l.filter(function(it){return (it.sizes&&it.sizes.length>1&&!it.size)||(it.colors&&it.colors.length>1&&!it.color)});
+ if(miss.length){needSize=true;paint();$('e-all').textContent='Please choose colour and size for: '+miss.map(function(i){return i.name}).join(', ');ok=false}else $('e-all').textContent='';
+ if(!ok){var b=document.querySelector('.bad,#e-all:not(:empty),#e-tc:not(:empty)');if(b&&b.scrollIntoView)b.scrollIntoView({block:'center',behavior:'smooth'});return}
+
+ var no='MC-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.floor(1000+Math.random()*9000);
+ var sub=C.total(l),d=disc(sub),fe=fee(),name=(v('fn')+' '+v('ln')).trim();
+ var home=v('ad')+', '+v('th')+', '+v('ct'),ship=sh?v('sad')+', '+v('sth')+', '+v('sct'):'';
+ var lines=l.map(function(it,i){return (i+1)+'. '+it.name+(it.code?' ('+it.code+')':'')+'\n   '+[it.color,it.size].filter(Boolean).join(' / ')+' x '+it.qty+' = '+money(it.price*it.qty)}).join('\n');
+ var msg='New order '+no+'\n\n'+lines+'\n\nSubtotal: '+money(sub)+(d?'\nCoupon '+coupon.code+': -'+money(d):'')+'\nDelivery: '+money(fe)+'\nTotal: '+money(sub-d+fe)+'\nPayment: Cash on Delivery\n\nName: '+name+'\nPhone: '+v('ph')+(v('em')?'\nEmail: '+v('em'):'')+'\nAddress: '+home+(sh?'\nShip to: '+ship:'')+(v('nt')?'\nNote: '+v('nt'):'');
+ try{var o=JSON.parse(localStorage.getItem('mc_orders_v1')||'[]');o.push({no:no,at:Date.now(),items:l,subtotal:sub,discount:d,delivery:fe,total:sub-d+fe,coupon:coupon?coupon.code:'',name:name,phone:v('ph'),email:v('em'),address:home,shipping:ship,note:v('nt'),payment:'COD',uid:U?U.id:'',status:'Placed'});localStorage.setItem('mc_orders_v1',JSON.stringify(o.slice(-100)))}catch(x){}
+ var url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+ if(mode==='buy'){
+  if(src){var cs=C.store('cart');cs.set(cs.get().filter(function(i){return src.indexOf(i.k)<0}))}   /* remove only the ordered items from the cart */
+  store.set([]);try{sessionStorage.removeItem('mc_buynow_src')}catch(x){}
+ }else store.set([]);
+ [].forEach.call(document.querySelectorAll('a[aria-label="Cart"] .badge'),function(b){b.style.display='none'});
+ $('main').hidden=true;$('empty').hidden=true;$('done').hidden=false;
+ $('ono').textContent=no;$('wa').href=url;$('thn').textContent=v('fn');document.title='Order '+no+' \u2014 Millennial Corporate';
+ var E=C.esc;
+ $('rc').innerHTML='<div class="rh"><b>Order summary</b><span>'+new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+'</span></div>'+
+  l.map(function(it){return '<div class="rl"><span class="rn">'+(it.img?'<img src="'+E(it.img)+'" alt="">':'<i class="ph"><svg viewBox="0 0 24 24"><path d="M8 3L3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 2-2 3-4 3S8.5 5 8 3z"/></svg></i>')+'<span>'+E(it.name)+'<small>'+E([it.color,it.size].filter(Boolean).join(' / '))+' \u00d7 '+it.qty+'</small></span></span><b>'+money(it.price*it.qty)+'</b></div>'}).join('')+
+  '<div class="rt"><div><span>Subtotal</span><span>'+money(sub)+'</span></div>'+(d?'<div><span>Discount</span><span>\u2212'+money(d)+'</span></div>':'')+'<div><span>Delivery</span><span>'+money(fe)+'</span></div><div class="g"><span>Total</span><b>'+money(sub-d+fe)+'</b></div></div>'+
+  '<div class="ri"><div><small>Deliver to</small>'+E(name)+'<br>'+E(v('ph'))+'<br>'+E(sh?ship:home)+'</div><div><small>Payment</small>Cash on Delivery</div></div>';
+ $('pdf').onclick=function(){window.print()};
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+var U=window.MCAcct&&MCAcct.user();   /* signed-in customers get their saved details pre-filled; guests can still order */
+if(U&&U.profile){var P=U.profile,S=function(i,v){if(v)$(i).value=v},nm=(P.name||U.name||'').split(' ');
+ var area=function(c,t,cv,tv){if(cv){$(c).value=cv;$(c).onchange.call($(c));if(tv)$(t).value=tv}};
+ S('fn',nm[0]);S('ln',nm.slice(1).join(' '));S('em',P.email);S('ph',P.phone);S('ad',P.addr);area('ct','th',P.city,P.th);
+ if(P.ship&&P.ship.addr){$('sh').checked=true;$('shb').hidden=false;S('sad',P.ship.addr);area('sct','sth',P.ship.city,P.ship.th)}
+ totals()}
+})();
+</script>
+<script>
+(function(){var sb=document.getElementById('sb'),sp=document.getElementById('sp'),bg=document.getElementById('bg'),dr=document.getElementById('dr'),bi=document.getElementById('bi'),h=document.querySelector('header');
+sb.onclick=function(){var o=!sp.classList.contains('open');sp.classList.toggle('open',o);sb.setAttribute('aria-expanded',o);if(o)sp.querySelector('input').focus()};
+function menu(o){dr.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bi.setAttribute('d',o?'M5 5l14 14M19 5L5 19':'M4 7h16M4 12h16M4 17h16');document.body.style.overflow=o?'hidden':''}
+bg.onclick=function(){menu(!dr.classList.contains('open'))};
+dr.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+function u(){h.classList.toggle('stuck',scrollY>20||dr.classList.contains('open'))}addEventListener('scroll',u,{passive:true});u();
+sp.querySelector('form').onsubmit=function(e){e.preventDefault();var v=this.querySelector('input').value.trim();location.href='shop.html'+(v?'?q='+encodeURIComponent(v):'')}})();
+</script>
+</body>
+</html>

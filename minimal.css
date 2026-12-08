@@ -1,0 +1,67 @@
+/* Minimal + chip look for account.html and checkout.html (loaded after the page's own styles) */
+main{padding:18px 0 64px}
+h1{font-size:1.35rem;font-weight:500;letter-spacing:0}
+.sec{font-size:10.5px;letter-spacing:.18em;font-weight:500;margin:14px 0 -2px}
+label{font-size:11px;margin-bottom:5px}
+/* soft filled fields, no outlines */
+input[type=text],input[type=email],input[type=tel],input[type=search],textarea,select{border:1px solid transparent;background-color:rgba(150,195,240,.07);border-radius:10px}
+select{height:38px;font-size:14px;padding:0 28px 0 12px;background-position:right 10px center}
+input[type=text],input[type=email],input[type=tel],textarea{height:40px}
+textarea{height:60px}
+input:focus,textarea:focus,select:focus{border-color:var(--acc);background-color:rgba(150,195,240,.1)}
+input::placeholder,textarea::placeholder{color:rgba(157,176,199,.6)}
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:999px;background:rgba(150,195,240,.09);border:1px solid transparent;font-size:12px;line-height:1;color:var(--text);white-space:nowrap;max-width:100%}
+.chip.mut{color:var(--muted)}
+.chip.ok{background:rgba(123,224,164,.12);color:#7be0a4;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+/* account: header + tabs */
+.hd{align-items:center}
+.hd .who{display:flex;align-items:center;gap:8px}
+#who.chip{height:30px;padding:0 13px}
+.lnk.chip{height:30px;padding:0 13px;text-decoration:none;color:var(--muted);cursor:pointer;border:1px solid var(--line);background:none}
+.lnk.chip:hover{color:var(--text);border-color:var(--acc)}
+.tabs{gap:6px;margin:14px 0 20px;border:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:0 16px;height:34px;margin:0;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted)}
+.tabs button:hover{color:var(--text)}
+.tabs .on{background:#fff;border-color:#fff;color:#071120;font-weight:600}
+/* account: profile */
+.av{width:52px;height:52px;font-size:22px}
+.pt{gap:12px;margin-bottom:12px}
+.pt b{font-size:16px}
+.pt .chips{margin-top:8px}
+.edit{height:30px;padding:0 15px;font-size:12px}
+#pfs:disabled input,#pfs:disabled textarea,#pfs:disabled select{background-color:rgba(150,195,240,.05)}
+/* account: favourites */
+.fg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.fc{border:0;background:transparent;border-radius:14px;overflow:visible}
+.fc .im{border-radius:14px}
+.fc .bd{padding:10px 2px 0}
+.fc .bd>span{color:var(--muted);font-size:12.5px;line-height:1.3}
+.fc button{height:30px;border-radius:999px;font-size:12px}
+/* account: orders */
+.od{border:0;background:rgba(150,195,240,.05);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.oh b{font-size:15px}
+.oh .chips{margin-top:8px}
+.bg{padding:0 11px;height:26px;display:inline-flex;align-items:center;font-size:10.5px}
+.tl{margin:14px 0 6px}.tl div{font-size:9px}
+.il{border-top:0;padding:8px 0}
+.ob{gap:6px}.ob a,.ob button{height:30px;padding:0 13px;font-size:12px}
+.rq{display:inline-flex;background:rgba(232,194,122,.1);border-radius:999px;padding:5px 11px;margin-top:8px}
+/* checkout */
+.grid{gap:clamp(24px,5vw,56px);margin-top:10px}
+.sum{border-left:0;padding-left:0;top:84px}
+@media (min-width:861px){.sum{background:rgba(150,195,240,.05);border-radius:18px;padding:18px 20px}}
+.sum h2{font-size:10.5px;letter-spacing:.18em;font-weight:500}
+.pm{grid-template-columns:repeat(4,auto);justify-content:start;gap:8px}
+.po{border:1px solid var(--line);border-radius:999px;padding:0 14px;height:36px;font-size:13px;background:none;gap:8px}
+.po:has(input:checked){border-color:var(--acc);background:rgba(45,149,214,.12)}
+.po em{margin-left:2px;font-size:8.5px}
+.cp input{border-radius:999px;padding:0 16px;height:38px}
+.cp button{border-radius:999px;height:38px;padding:0 18px}
+.tot{border-top:0;padding-top:10px}.tot .g{border-top:1px solid var(--line)}
+.place{height:48px}
+.place,.btn{font-size:12px;letter-spacing:.14em}
+.ck{font-size:13.5px}
+@media (max-width:520px){.pm{grid-template-columns:repeat(2,auto)}.hd{gap:8px}.fg{grid-template-columns:repeat(2,1fr)}}
